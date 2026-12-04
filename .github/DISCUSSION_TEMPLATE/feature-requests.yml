@@ -1,0 +1,22 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting something. Someone may have asked for it already, so search the discussions first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The task, and what makes it hard in Nova today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: How you'd like Nova to do it, if you have an idea.
+  - type: input
+    id: version
+    attributes:
+      label: Nova version
+      description: Help › About Nova shows it.

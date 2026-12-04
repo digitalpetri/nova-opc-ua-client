@@ -1,0 +1,50 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. The more exactly you say what happened, the sooner it can be fixed.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did Nova do, and what did you expect it to do?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect to …
+        2. Browse to …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nova version
+      description: Help › About Nova shows it.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: The OPC UA server
+      description: Its product and version, and the endpoint's security policy and mode.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Help › Open Log Folder shows `nova.log`. Paste the lines from around the time it happened.
+      render: text

@@ -1,0 +1,99 @@
+{
+  "hero-main": {
+    "width": 1280,
+    "height": 800,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "watch-two-lines": {
+    "width": 981,
+    "height": 414,
+    "widths": [
+      640,
+      981,
+      1962
+    ]
+  },
+  "watch-one-line": {
+    "width": 981,
+    "height": 414,
+    "widths": [
+      640,
+      981,
+      1962
+    ]
+  },
+  "search": {
+    "width": 640,
+    "height": 361,
+    "widths": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "themes": {
+    "width": 1280,
+    "height": 800,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "write-dialog": {
+    "width": 880,
+    "height": 594,
+    "widths": [
+      640,
+      880,
+      1760
+    ]
+  },
+  "endpoints-dialog": {
+    "width": 772,
+    "height": 673,
+    "widths": [
+      640,
+      772,
+      960,
+      1544
+    ]
+  },
+  "browse-inspector": {
+    "width": 653,
+    "height": 698,
+    "widths": [
+      653,
+      960,
+      1306
+    ]
+  },
+  "agents-dialog": {
+    "width": 642,
+    "height": 593,
+    "widths": [
+      642,
+      960,
+      1284
+    ]
+  },
+  "servers-window": {
+    "width": 1120,
+    "height": 720,
+    "widths": [
+      640,
+      960,
+      1120,
+      1920,
+      2240
+    ]
+  }
+}
