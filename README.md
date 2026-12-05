@@ -5,7 +5,7 @@ Windows.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.png">
-  <img alt="Nova connected to an OPC UA server, showing the servers pane, the address space, and a live subscription" src="images/hero-light.png" width="100%">
+  <img alt="Nova connected to an OPC UA server, showing the address space and the Server object's attributes and references" src="images/hero-light.png" width="100%">
 </picture>
 
 ## Features

@@ -2,7 +2,7 @@
   "about": "What build.py makes from the raw Light and Dark pairs. Each picture takes the same rectangle, [x, y, width, height] in 1x pixels, from both of its pair, and twice it from a 2x pair. A picture without a crop is the whole window. A dialog's crop ends on its frame; a crop inside the window, which has no frame, gets one from the page. A picture with a split joins Light and Dark along a diagonal from (top, 0) to (bottom, height). Each is saved at its own 1x and 2x widths, and at each of these widths that falls well between or below them: nothing is enlarged.",
   "widths": [1920, 960, 640],
   "pictures": [
-    { "name": "hero-main", "from": "hero-main" },
+    { "name": "hero-main", "from": "hero-browse" },
     { "name": "watch-two-lines", "from": "subscriptions", "crop": [298, 76, 981, 414] },
     { "name": "watch-one-line", "from": "subscriptions-one-line", "crop": [298, 76, 981, 414] },
     { "name": "search", "from": "search", "crop": [320, 84, 640, 361] },
