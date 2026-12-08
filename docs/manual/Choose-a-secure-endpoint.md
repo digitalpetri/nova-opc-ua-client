@@ -74,7 +74,7 @@ connection summary for the endpoint URL, security mode, and Nova's certificate a
 ## When the server stops offering the endpoint
 
 If a server no longer offers the saved endpoint's policy and mode, Nova stops connecting and shows **Security Not
-Offered**: "X no longer offers <policy>", the policies and modes the server currently offers, and "Choose another
+Offered**: "X no longer offers \<policy\>", the policies and modes the server currently offers, and "Choose another
 endpoint in Edit Server." Click **Edit Server…** to pick a new endpoint. Nova never switches security settings
 automatically.
 

@@ -13,11 +13,11 @@ Choose Help › Check for Updates…. Nova displays "Checking for updates…", f
 - "Nova is up to date", "Version X is the newest."
 - "Nova X is available", "You have Y. The download is N MB.", with **Download**. Nova then displays "Downloading Nova
   X…". Closing the dialog keeps the download running in the background.
-- When moving to a train whose newest build is older than your current build: "<Train>'s newest is an earlier version",
-  "<Train> has X, and you have Y. Nova moves to <Train> by installing it. Nova keeps your workspace and settings. The
+- When moving to a train whose newest build is older than your current build: "\<Train\>'s newest is an earlier version",
+  "\<Train\> has X, and you have Y. Nova moves to \<Train\> by installing it. Nova keeps your workspace and settings. The
   download is N MB.", with **Download**.
 - "Nova X is ready to install", "Restart Nova to install it now. Otherwise it installs the next time Nova starts.",
-  with **Restart Nova**. For an earlier version, Nova displays "Restart Nova to install it." instead—an earlier version
+  with **Restart Nova**. For an earlier version, Nova displays "Restart Nova to install it." instead: an earlier version
   installs only when you click **Restart Nova**, not on the next start.
 - "Could not check for updates", "Could not download Nova X", or "Could not restart into Nova X", with **Try Again**.
 - "The update feed lists no releases", with **Try Again**.
@@ -28,17 +28,17 @@ Choose Help › Check for Updates…. Nova displays "Checking for updates…", f
   Updates. Its × button dismisses the notice.
 - When a background download finishes with the dialog closed: "Downloaded Nova X, which installs when Nova next starts",
   or "Downloaded Nova X. Restart Nova to install it." for an earlier version.
-- After eight weeks of failed automatic checks: "Nova has not been able to check for updates since <date>. Get the
+- After eight weeks of failed automatic checks: "Nova has not been able to check for updates since \<date\>. Get the
   newest Nova at nova.digitalpetri.com." Clicking it opens `https://nova.digitalpetri.com` in your browser, and its ×
   button dismisses it.
-- After an update, the status bar displays "Updated Nova to X", "Nova follows <Train> now, at X" after switching trains,
+- After an update, the status bar displays "Updated Nova to X", "Nova follows \<Train\> now, at X" after switching trains,
   or "Could not update Nova to X: Nova Y is still installed".
 
 ## How an update installs
 
 - Nova downloads the full release from its signed update feed and verifies the download against the feed.
 - The update installs when you click **Restart Nova**, or on the next start (an earlier version installs only when you
-  click **Restart Nova**). Your data folder—workspace and settings included—is preserved.
+  click **Restart Nova**). Your data folder, with your workspace and settings, is preserved.
 - On Linux, Nova replaces the AppImage file in place, so the file keeps its existing name even after switching between
   Release and Dev.
 - On macOS, if Nova is installed in `/Applications`, macOS prompts for an administrator password.
@@ -51,7 +51,7 @@ In Settings › Updates, under **Updates From**, choose which updates Nova follo
 - **Dev**: "A build of what comes next, for testing."
 
 Choosing the other option takes effect while Nova runs and opens Check for Updates on that train immediately. Nothing
-downloads until you click **Download**. Both options are disabled while a switch ("Switching updates to <Train>…"), a
+downloads until you click **Download**. Both options are disabled while a switch ("Switching updates to \<Train\>…"), a
 download or update restart ("Finish the update under way first."), or File › Restart Nova ("Nova is restarting.") is
 under way.
 
