@@ -58,12 +58,14 @@ Stored in `agent.json`.
 
 This page appears only on installed builds configured with an update feed.
 
-| Setting | Default | Range |
+| Setting | Default | Choices / Range |
 | --- | --- | --- |
+| Updates From | The build's own train | **Release** ("Published releases of Nova."), **Dev** ("A build of what comes next, for testing.") |
 | Automatic Checks › Check for updates automatically | On | — |
-| Automatic Checks › Weeks between checks | 1 | 1 to 52 (omitted on Dev builds, which check daily) |
+| Automatic Checks › Weeks between checks | 1 | 1 to 52 (omitted when following **Dev**, which checks daily) |
 
-Under **Status**, **Check Now** checks immediately, and "Last checked: …" shows when Nova last checked. See
+Changing **Updates From** takes effect while Nova runs and opens Check for Updates on the new train. Under **Status**,
+**Check Now** checks immediately, and "Last checked: …" shows when Nova last checked. See
 [Updates and the update check](Updates-and-the-update-check.md).
 
 Stored in `settings.json`.
