@@ -1,7 +1,8 @@
 # Nova
 
-Nova is an OPC UA client built on [Eclipse Milo](https://github.com/eclipse-milo/milo). It runs on Linux, macOS, and
-Windows.
+[Nova](https://nova.digitalpetri.com/) is a free desktop OPC UA client for Linux, macOS, and Windows.
+Built on [Eclipse Milo](https://github.com/eclipse-milo/milo), it lets you browse servers, edit complex values,
+and monitor live data.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.png">
@@ -31,8 +32,8 @@ Linux x64, macOS on Apple silicon, and Windows x64:
 
 ## Links
 
-- [User manual](docs/manual/Home.md)
-- [Website](https://nova.digitalpetri.com)
+- [User manual](https://nova.digitalpetri.com/manual/)
+- [Your first connection](https://nova.digitalpetri.com/manual/your-first-connection/)
 - [Discussions](https://github.com/digitalpetri/nova-opc-ua-client/discussions): questions, bug reports, and feature
   requests.
 - [Issues](https://github.com/digitalpetri/nova-opc-ua-client/issues)

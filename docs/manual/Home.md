@@ -2,8 +2,8 @@
 
 ![Nova connected to an OPC UA server, showing the servers pane, the address space, and a live subscription](images/hero-light.png)
 
-Nova is an OPC UA client built on [Eclipse Milo](https://github.com/eclipse-milo/milo). It runs on Windows (x64),
-macOS (Apple silicon), and Linux (x64).
+Nova is a free desktop OPC UA client built on [Eclipse Milo](https://github.com/eclipse-milo/milo).
+It runs on Windows (x64), macOS (Apple silicon), and Linux (x64).
 
 ## Start here
 

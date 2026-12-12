@@ -1,25 +1,54 @@
 name: Website
 
-# Publishes site/ to GitHub Pages, served at nova.digitalpetri.com.
-
 on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "docs/manual/**"
+      - ".github/workflows/website.yml"
   push:
     branches: [main]
     paths:
       - "site/**"
+      - "docs/manual/**"
       - ".github/workflows/website.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+
+      - name: Install site build dependencies
+        run: python3 -m pip install -r site/requirements.txt
+
+      - name: Build and check the site
+        run: |
+          python3 site/build.py
+          python3 site/check.py
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -29,18 +58,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Gather the files the site serves
-        run: |
-          mkdir _site
-          cp -r site/index.html site/style.css site/script.js site/shared _site/
-
       - uses: actions/configure-pages@v6
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
       - id: deploy
         uses: actions/deploy-pages@v5

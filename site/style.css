@@ -153,6 +153,9 @@ a {
 }
 
 .bar-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   padding: 4px 10px;
   border-radius: 6px;
   color: var(--text-secondary);
@@ -241,30 +244,52 @@ main {
 }
 
 .hero {
-  padding: clamp(40px, 6vw, 72px) 0 0;
+  padding: clamp(36px, 5vw, 64px) 0 0;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(56px, 8vw, 96px);
   font-weight: 600;
+}
+
+.hero-name {
+  display: block;
+  font-size: clamp(52px, 8vw, 92px);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
-.hero-sub {
-  margin: 12px 0 0;
+.hero-kind {
+  display: block;
+  margin-top: 8px;
   color: var(--text-secondary);
-  font-size: clamp(20px, 2.2vw, 28px);
-  line-height: 1.3;
+  font-size: clamp(22px, 2.8vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.hero-sub {
+  max-width: 64ch;
+  margin: 16px 0 0;
+  color: var(--text-primary);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
   text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 66ch;
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 28px 0 0;
+  margin: 24px 0 0;
 }
 
 /* Buttons, like Nova's: outlined, or the default filled with the accent. */
@@ -306,17 +331,11 @@ h1 {
   box-shadow: 0 24px 60px -24px var(--shadow);
 }
 
-/* A pair: Light underneath, Dark over it, one shown with the page's theme.
-
-   Pictures are square, as Nova's windows are, and Nova's frame in each is its only edge. A crop
+/* Pictures are square, as Nova's windows are, and Nova's frame in each is its only edge. A crop
    from inside the window has no frame, so the page draws one in the frame's color. */
 
-.shot {
-  display: grid;
-}
-
 .shot > picture {
-  grid-area: 1 / 1;
+  display: block;
 }
 
 .shot img {
@@ -327,25 +346,6 @@ h1 {
 
 .shot.edge {
   outline: 1px solid var(--frame);
-}
-
-.shot .shot-dark,
-:root[data-theme="dark"] .shot .shot-light {
-  visibility: hidden;
-}
-
-:root[data-theme="dark"] .shot .shot-dark {
-  visibility: visible;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .shot .shot-light {
-    visibility: hidden;
-  }
-
-  :root:not([data-theme]) .shot .shot-dark {
-    visibility: visible;
-  }
 }
 
 /* Switching theme wipes the whole page across, where the browser can. */
@@ -415,6 +415,11 @@ h1 {
   font-weight: 600;
 }
 
+.panel-link {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
 .keys {
   color: var(--text-muted);
   font-family: var(--mono);
@@ -436,6 +441,12 @@ h3 {
 .panel-text p {
   margin: 8px 0 12px;
   color: var(--text-secondary);
+}
+
+.panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }
 
 .more {
@@ -535,6 +546,67 @@ h3 {
   border-right: 1px solid var(--border-subtle);
 }
 
+/* Technical overview: a specification grid inside a panel. */
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.spec-item {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.spec-item:nth-child(odd) {
+  border-right: 1px solid var(--border-subtle);
+}
+
+.spec-item:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.spec-item dt {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.spec-item dd {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.spec-item .mono,
+.faq-body .mono {
+  overflow-wrap: anywhere;
+}
+
+.panel-notes {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 0;
+}
+
+.guide-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 /* Download: a table like Nova's. */
 
 .table {
@@ -579,11 +651,84 @@ h3 {
   margin: 0;
 }
 
+.download-notes p + p {
+  margin-top: 8px;
+}
+
 .download-notes .install {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
-  margin-top: 8px;
+  margin-top: 10px;
+}
+
+/* Common questions: native disclosure rows inside a panel. */
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  padding: 14px 20px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  background: var(--surface-subtle);
+}
+
+.faq-item summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.16s ease;
+}
+
+.faq-item[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.faq-body {
+  padding: 0 20px 18px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.faq-body p {
+  max-width: 74ch;
+  margin: 0;
+}
+
+.faq-body p + p {
+  margin-top: 10px;
 }
 
 .dot {
@@ -627,6 +772,9 @@ h3 {
 }
 
 .status-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
   color: var(--text-secondary);
 }
 
@@ -659,16 +807,51 @@ h3 {
   .layouts {
     grid-template-columns: 1fr;
   }
+
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-item {
+    padding: 16px 20px;
+  }
+
+  .spec-item:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .spec-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .spec-item:last-child {
+    border-bottom: 0;
+  }
+
+  .panel-notes {
+    padding: 14px 20px;
+  }
 }
 
-@media (max-width: 640px) {
-  .wide-only,
+@media (max-width: 780px) {
+  .bar-links .xl-only {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .bar-links .wide-only,
   .theme legend {
     display: none;
   }
 
   .bar {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .bar-links a {
+    min-height: 40px;
+    padding: 6px 10px;
   }
 
   .panel-header .keys {
@@ -677,6 +860,17 @@ h3 {
 
   .well {
     padding: 12px;
+  }
+
+  .spec-item,
+  .panel-notes,
+  .faq-item summary {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .faq-body {
+    padding: 0 16px 16px;
   }
 
   .table thead {
@@ -691,10 +885,10 @@ h3 {
 
   .table tr {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0 12px;
-    padding: 12px 16px;
+    gap: 2px 12px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -705,7 +899,8 @@ h3 {
   }
 
   .table td:nth-child(2),
-  .table td:nth-child(3) {
+  .table td:nth-child(3),
+  .table td:nth-child(4) {
     grid-column: 1;
     color: var(--text-secondary);
     font-size: 14px;
@@ -713,13 +908,45 @@ h3 {
 
   .table td:last-child {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
+  }
+
+  .status-bar {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 8px 20px;
+  }
+
+  .status-links a {
+    min-height: 36px;
   }
 }
 
 @media (max-width: 420px) {
   .brand span {
     display: none;
+  }
+
+  .bar {
+    padding-inline: 8px;
+  }
+
+  .bar-links a {
+    padding-inline: 6px;
+  }
+
+  .segments span {
+    min-width: 44px;
+    padding: 6px;
+  }
+
+  .status-item {
+    display: block;
+  }
+
+  .status-item .dot {
+    display: inline-block;
+    margin-right: 6px;
   }
 }
 
@@ -730,5 +957,9 @@ h3 {
 
   ::view-transition-new(root) {
     animation: none;
+  }
+
+  .faq-item summary::after {
+    transition: none;
   }
 }

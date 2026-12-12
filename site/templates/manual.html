@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ page.html_title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <meta property="og:type" content="{{ 'website' if page.is_home else 'article' }}">
+  <meta property="og:site_name" content="Nova">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:title" content="{{ page.html_title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ page.og_image.url }}">
+  <meta property="og:image:type" content="{{ page.og_image.mime_type }}">
+  <meta property="og:image:width" content="{{ page.og_image.width }}">
+  <meta property="og:image:height" content="{{ page.og_image.height }}">
+  <meta property="og:image:alt" content="{{ page.og_image.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.html_title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ page.og_image.url }}">
+  <meta name="twitter:image:alt" content="{{ page.og_image.alt }}">
+  <link rel="icon" type="image/png" sizes="64x64" href="/shared/icon/nova-64.png">
+  <link rel="apple-touch-icon" href="/shared/icon/nova-256.png">
+  <link rel="preload" href="/shared/fonts/noto-sans/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/shared/fonts/noto-sans/NotoSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Choose the theme before the first paint: the reader's last choice, else their preference.
+    try {
+      const saved = localStorage.getItem("nova-theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/manual.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">{{ page.json_ld | safe }}</script>
+</head>
+<body class="manual-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Nova home">
+      <img src="/shared/icon/nova-64.png" width="24" height="24" alt="">
+      <span>Nova</span>
+    </a>
+
+    <nav class="bar-links" aria-label="Site">
+      <a class="wide-only" href="/#features">Features</a>
+      <a href="/#download">Download</a>
+      <a class="is-active" href="/manual/"{% if page.is_home %} aria-current="page"{% endif %}>Manual</a>
+      <a class="xl-only" href="/#faq">FAQ</a>
+      <a class="wide-only" href="https://github.com/digitalpetri/nova-opc-ua-client/discussions">Discussions</a>
+    </nav>
+
+    <fieldset class="theme" hidden>
+      <legend>Theme</legend>
+      <div class="segments">
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+  </header>
+
+  <div class="manual-shell">
+    <aside class="manual-sidebar" aria-label="Manual navigation">
+      <details class="panel manual-nav-box" id="manual-nav-disclosure" open>
+        <summary class="manual-nav-toggle">
+          <span class="manual-nav-toggle-label">Manual pages</span>
+          <span class="manual-nav-toggle-page">{{ page.title }}</span>
+        </summary>
+
+        <nav class="manual-nav" aria-label="User manual">
+          <div class="panel-header manual-nav-header">
+            <span class="panel-title">User Manual</span>
+          </div>
+
+          <div class="manual-nav-body">
+            <a class="manual-nav-home" href="/manual/"{% if page.is_home %} aria-current="page"{% endif %}>
+              {{ sidebar_home_label }}
+            </a>
+
+            {% for group in sidebar_groups %}
+            <div class="manual-nav-group">
+              <p class="manual-nav-label" id="nav-group-{{ loop.index }}">{{ group.title }}</p>
+              <ul aria-labelledby="nav-group-{{ loop.index }}">
+                {% for item in group.pages %}
+                <li>
+                  <a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endfor %}
+
+            <div class="manual-nav-links">
+              <a class="button default" href="/#download">Download Nova</a>
+              <a class="button" href="/">Home</a>
+            </div>
+          </div>
+        </nav>
+      </details>
+      <script>
+        (function () {
+          const box = document.getElementById("manual-nav-disclosure");
+          if (!box) return;
+          const desktop = matchMedia("(min-width: 960px)");
+          if (!desktop.matches) box.open = false;
+          desktop.addEventListener("change", (event) => {
+            box.open = event.matches;
+          });
+        })();
+      </script>
+    </aside>
+
+    <main id="main" class="manual-main">
+      <article class="panel manual-article">
+        <header class="manual-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Nova</a></li>
+              {% if page.is_home %}
+              <li aria-current="page">Manual</li>
+              {% else %}
+              <li><a href="/manual/">Manual</a></li>
+              <li aria-current="page">{{ page.title }}</li>
+              {% endif %}
+            </ol>
+          </nav>
+
+          {% if page.section %}
+          <p class="manual-eyebrow">{{ page.section }}</p>
+          {% endif %}
+          <h1>{{ page.heading }}</h1>
+        </header>
+
+        {% if page.toc %}
+        <nav class="manual-toc" aria-label="On this page">
+          <p class="manual-toc-label">On this page</p>
+          <ul>
+            {% for item in page.toc %}
+            <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+        {% endif %}
+
+        <div class="manual-prose">
+          {{ page.body_html | safe }}
+        </div>
+
+        <footer class="manual-article-footer">
+          {% if page.prev_page or page.next_page %}
+          <nav class="manual-pager" aria-label="Adjacent manual pages">
+            {% if page.prev_page %}
+            <a class="manual-pager-link prev" rel="prev" href="{{ page.prev_page.url }}">
+              <span class="manual-pager-dir">Previous</span>
+              <span class="manual-pager-title">{{ page.prev_page.title }}</span>
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+
+            {% if page.next_page %}
+            <a class="manual-pager-link next" rel="next" href="{{ page.next_page.url }}">
+              <span class="manual-pager-dir">Next</span>
+              <span class="manual-pager-title">{{ page.next_page.title }}</span>
+            </a>
+            {% endif %}
+          </nav>
+          {% endif %}
+
+          <div class="manual-cta">
+            <div class="manual-cta-copy">
+              <strong>Nova OPC UA Client</strong>
+              <span>Free native desktop client for Linux, macOS, and Windows.</span>
+            </div>
+            <div class="manual-cta-actions">
+              <a class="button default" href="/#download">Download Nova</a>
+              <a class="button" href="/">Nova Home</a>
+            </div>
+          </div>
+
+          <p class="manual-source">
+            <a href="{{ page.github_url }}">View this page on GitHub</a>
+          </p>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <footer class="status-bar">
+    <span class="status-item"><span class="dot good" aria-hidden="true"></span><a href="/">Nova</a> by <a href="https://www.digitalpetri.com/">digitalpetri</a> · Built on <a href="https://github.com/eclipse-milo/milo">Eclipse Milo</a></span>
+    <nav class="status-links" aria-label="Links">
+      <a href="/">Home</a>
+      <a href="/#download">Download</a>
+      <a href="/manual/">Manual</a>
+      <a href="https://github.com/digitalpetri/nova-opc-ua-client">GitHub</a>
+      <a href="https://github.com/digitalpetri/nova-opc-ua-client/releases">Releases</a>
+      <a href="https://github.com/digitalpetri/nova-opc-ua-client/discussions">Discussions</a>
+      <a href="https://github.com/digitalpetri/nova-opc-ua-client/issues">Issues</a>
+    </nav>
+  </footer>
+</body>
+</html>

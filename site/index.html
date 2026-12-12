@@ -4,8 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Nova, an OPC UA client for Linux, macOS, and Windows</title>
-  <meta name="description" content="Nova is an OPC UA client for Linux (x64), macOS (Apple silicon), and Windows (x64). It browses address spaces, reads and writes values, calls methods, and watches values in subscriptions.">
+  <title>Nova — Free OPC UA Client for Linux, macOS, and Windows</title>
+  <meta name="description" content="Nova is a free OPC UA client for Linux, macOS, and Windows, built on Eclipse Milo. Browse nodes, edit structures, and watch values. No account or Java setup.">
+  <link rel="canonical" href="https://nova.digitalpetri.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova">
+  <meta property="og:url" content="https://nova.digitalpetri.com/">
+  <meta property="og:title" content="Nova — Free OPC UA Client for Linux, macOS, and Windows">
+  <meta property="og:description" content="Nova is a free OPC UA client for Linux, macOS, and Windows, built on Eclipse Milo. Browse nodes, edit structures, and watch values. No account or Java setup.">
+  <meta property="og:image" content="https://nova.digitalpetri.com/shared/og/nova-social-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nova, a free OPC UA client for Linux, macOS, and Windows, showing a server’s address space and node attributes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nova — Free OPC UA Client for Linux, macOS, and Windows">
+  <meta name="twitter:description" content="Nova is a free OPC UA client for Linux, macOS, and Windows, built on Eclipse Milo. Browse nodes, edit structures, and watch values. No account or Java setup.">
+  <meta name="twitter:image" content="https://nova.digitalpetri.com/shared/og/nova-social-1200x630.png">
+  <meta name="twitter:image:alt" content="Nova, a free OPC UA client for Linux, macOS, and Windows, showing a server’s address space and node attributes">
   <link rel="icon" type="image/png" sizes="64x64" href="shared/icon/nova-64.png">
   <link rel="apple-touch-icon" href="shared/icon/nova-256.png">
   <link rel="preload" href="shared/fonts/noto-sans/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,12 +35,80 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nova.digitalpetri.com/#website",
+        "url": "https://nova.digitalpetri.com/",
+        "name": "Nova",
+        "alternateName": "Nova OPC UA Client",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.digitalpetri.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.digitalpetri.com/#organization",
+        "name": "digitalpetri",
+        "url": "https://www.digitalpetri.com/",
+        "sameAs": [
+          "https://github.com/digitalpetri"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nova.digitalpetri.com/#software",
+        "name": "Nova",
+        "alternateName": "Nova OPC UA Client",
+        "url": "https://nova.digitalpetri.com/",
+        "description": "Free desktop OPC UA client for Linux, macOS, and Windows, built on Eclipse Milo.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux (x64), macOS (Apple silicon), Windows (x64)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "downloadUrl": "https://github.com/digitalpetri/nova-opc-ua-client/releases",
+        "softwareHelp": {
+          "@type": "WebPage",
+          "url": "https://nova.digitalpetri.com/manual/"
+        },
+        "screenshot": "https://nova.digitalpetri.com/shared/shots/hero-main-light.png",
+        "author": {
+          "@id": "https://www.digitalpetri.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://www.digitalpetri.com/#organization"
+        },
+        "sameAs": [
+          "https://github.com/digitalpetri/nova-opc-ua-client"
+        ],
+        "featureList": [
+          "OPC UA address space browsing and node attribute and reference inspection",
+          "Complex value writing for nested structures, unions, optional and abstract fields, option sets, enumerations, arrays, and matrices",
+          "OPC UA method calls with typed argument editing and output display",
+          "Persistent subscriptions and monitored items with One Line and Two Lines views",
+          "OPC UA 1.05 security policies including RSA-DH and ECC, with X.509 certificate management",
+          "Anonymous, username/password, and PKCS#12 X.509 user certificate authentication",
+          "Folder and tag-based multi-server management with bulk actions",
+          "Local-only MCP server over 127.0.0.1 for coding agents"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" aria-label="Nova home">
       <img src="shared/icon/nova-64.png" width="24" height="24" alt="">
       <span>Nova</span>
     </a>
@@ -32,7 +116,8 @@
     <nav class="bar-links" aria-label="Site">
       <a class="wide-only" href="#features">Features</a>
       <a href="#download">Download</a>
-      <a href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Home.md">Manual</a>
+      <a href="/manual/">Manual</a>
+      <a class="xl-only" href="#faq">FAQ</a>
       <a class="wide-only" href="https://github.com/digitalpetri/nova-opc-ua-client/discussions">Discussions</a>
     </nav>
 
@@ -47,29 +132,43 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <h1 id="hero-title">Nova</h1>
-      <p class="hero-sub">An OPC UA client for Linux, macOS, and Windows.</p>
+      <h1 id="hero-title">
+        <span class="hero-name">Nova</span>
+        <span class="hero-kind">OPC UA Client</span>
+      </h1>
+      <p class="hero-sub">Free for Linux, macOS, and Windows. Built on <a href="https://github.com/eclipse-milo/milo">Eclipse Milo</a>.</p>
+      <p class="hero-lead">Browse your server’s address space, edit structured values, call methods, and monitor live data. Nova runs on your desktop with no account or Java setup required.</p>
       <p class="actions">
-        <a class="button default" href="#download">Download</a>
-        <a class="button" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Home.md">Manual</a>
+        <a class="button default" href="#download">Download Nova</a>
+        <a class="button" href="/manual/">User Manual</a>
       </p>
 
       <div class="window">
         <div class="shot">
-          <picture class="shot-light">
-            <source type="image/webp" srcset="shared/shots/hero-main-light-640.webp 640w, shared/shots/hero-main-light-960.webp 960w, shared/shots/hero-main-light-1280.webp 1280w, shared/shots/hero-main-light-1920.webp 1920w, shared/shots/hero-main-light-2560.webp 2560w" sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)">
-            <img src="shared/shots/hero-main-light.png" width="1280" height="800" alt="Nova's main window connected to a demo server, with the Address Space open to the Server object and its attributes and references" fetchpriority="high" decoding="async">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/hero-main-dark-640.webp 640w, shared/shots/hero-main-dark-1280.webp 1280w, shared/shots/hero-main-dark-2560.webp 2560w" sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)">
+            <source media="(prefers-color-scheme: dark)" srcset="shared/shots/hero-main-dark.png">
+            <source type="image/webp" srcset="shared/shots/hero-main-light-640.webp 640w, shared/shots/hero-main-light-1280.webp 1280w, shared/shots/hero-main-light-2560.webp 2560w" sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)">
+            <img src="shared/shots/hero-main-light.png" width="1280" height="800" alt="Nova's main window connected to a demo server, with the Address Space open to the Server object and its attributes and references" fetchpriority="high" loading="lazy" decoding="async">
           </picture>
-          <picture class="shot-dark">
-            <source type="image/webp" srcset="shared/shots/hero-main-dark-640.webp 640w, shared/shots/hero-main-dark-960.webp 960w, shared/shots/hero-main-dark-1280.webp 1280w, shared/shots/hero-main-dark-1920.webp 1920w, shared/shots/hero-main-dark-2560.webp 2560w" sizes="(min-width: 1360px) 1280px, calc(100vw - 32px)">
-            <img src="shared/shots/hero-main-dark.png" width="1280" height="800" alt="Nova's main window connected to a demo server, with the Address Space open to the Server object and its attributes and references" fetchpriority="high" decoding="async">
-          </picture>
+          <script>
+            // Keep the preload scanner from fetching the system theme before we know the saved
+            // choice. Start the high-priority request now, without waiting for layout or script.js.
+            const hero = document.currentScript.previousElementSibling;
+            const savedThemeForHero = document.documentElement.dataset.theme;
+            if (savedThemeForHero) {
+              for (const source of hero.querySelectorAll("source[media]")) {
+                source.media = savedThemeForHero === "dark" ? "all" : "not all";
+              }
+            }
+            hero.querySelector("img").loading = "eager";
+          </script>
         </div>
       </div>
     </section>
 
     <section class="features" id="features" aria-labelledby="features-title">
-      <h2 class="group-label" id="features-title">Features</h2>
+      <h2 class="group-label" id="features-title">OPC UA features</h2>
 
       <div class="grid">
         <article class="panel span rows" aria-labelledby="subscriptions-title">
@@ -78,79 +177,59 @@
             <span class="keys"><span aria-hidden="true">Ctrl+2 · ⌘2</span><span class="sr">Shortcut: Control 2, or Command 2 on macOS</span></span>
           </header>
           <div class="panel-text">
-            <h3 id="subscriptions-title">Watch values</h3>
-            <p>Monitored items show each value, status code, and timestamp as it changes, on one line or two. Nova saves each server’s subscriptions and creates them again every time it connects.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Watch-values.md">Manual: Watch values</a>
+            <h3 id="subscriptions-title">Monitor live values</h3>
+            <p>Watch each value change alongside its status code and timestamp. Nova saves subscriptions and monitored items for each server and restores them when you reconnect.</p>
+            <div class="panel-links">
+              <a class="more" href="/manual/watch-values/">Watch values</a>
+              <a class="more" href="/manual/subscription-and-monitored-item-settings/">Subscription settings</a>
+            </div>
           </div>
           <div class="well layouts">
             <figure class="layout">
               <figcaption><strong>One Line:</strong> one row for each item</figcaption>
               <div class="shot edge">
-                <picture class="shot-light">
-                  <source type="image/webp" srcset="shared/shots/watch-one-line-light-640.webp 640w, shared/shots/watch-one-line-light-981.webp 981w, shared/shots/watch-one-line-light-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/watch-one-line-dark-981.webp 981w, shared/shots/watch-one-line-dark-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
+                  <source media="(prefers-color-scheme: dark)" srcset="shared/shots/watch-one-line-dark.png">
+                  <source type="image/webp" srcset="shared/shots/watch-one-line-light-981.webp 981w, shared/shots/watch-one-line-light-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
                   <img src="shared/shots/watch-one-line-light.png" width="981" height="414" alt="One Line: eight monitored items, a row each, with columns for the value, status, source time, and NodeId" loading="lazy" decoding="async">
-                </picture>
-                <picture class="shot-dark">
-                  <source type="image/webp" srcset="shared/shots/watch-one-line-dark-640.webp 640w, shared/shots/watch-one-line-dark-981.webp 981w, shared/shots/watch-one-line-dark-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
-                  <img src="shared/shots/watch-one-line-dark.png" width="981" height="414" alt="One Line: eight monitored items, a row each, with columns for the value, status, source time, and NodeId" loading="lazy" decoding="async">
                 </picture>
               </div>
             </figure>
             <figure class="layout">
               <figcaption><strong>Two Lines:</strong> the NodeId, status, and server time on a second line</figcaption>
               <div class="shot edge">
-                <picture class="shot-light">
-                  <source type="image/webp" srcset="shared/shots/watch-two-lines-light-640.webp 640w, shared/shots/watch-two-lines-light-981.webp 981w, shared/shots/watch-two-lines-light-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/watch-two-lines-dark-981.webp 981w, shared/shots/watch-two-lines-dark-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
+                  <source media="(prefers-color-scheme: dark)" srcset="shared/shots/watch-two-lines-dark.png">
+                  <source type="image/webp" srcset="shared/shots/watch-two-lines-light-981.webp 981w, shared/shots/watch-two-lines-light-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
                   <img src="shared/shots/watch-two-lines-light.png" width="981" height="414" alt="Two Lines: the same eight monitored items, each with its NodeId under its name, its status under its value, and the server's time under the source's" loading="lazy" decoding="async">
-                </picture>
-                <picture class="shot-dark">
-                  <source type="image/webp" srcset="shared/shots/watch-two-lines-dark-640.webp 640w, shared/shots/watch-two-lines-dark-981.webp 981w, shared/shots/watch-two-lines-dark-1962.webp 1962w" sizes="(min-width: 1360px) 608px, (min-width: 900px) calc(50vw - 52px), calc(100vw - 64px)">
-                  <img src="shared/shots/watch-two-lines-dark.png" width="981" height="414" alt="Two Lines: the same eight monitored items, each with its NodeId under its name, its status under its value, and the server's time under the source's" loading="lazy" decoding="async">
                 </picture>
               </div>
             </figure>
           </div>
         </article>
 
-        <article class="panel" aria-labelledby="search-title">
+        <article class="panel" aria-labelledby="browse-title">
           <header class="panel-header">
-            <span class="panel-title">Search…</span>
-            <span class="keys"><span aria-hidden="true">Ctrl+K · ⌘K</span><span class="sr">Shortcut: Control K, or Command K on macOS</span></span>
+            <span class="panel-title">Attributes &amp; References</span>
+            <span class="keys"><span aria-hidden="true">Ctrl+1 · ⌘1</span><span class="sr">Shortcut: Control 1, or Command 1 on macOS</span></span>
           </header>
           <div class="panel-text">
-            <h3 id="search-title">Search and run commands</h3>
-            <p>One box finds commands, servers, subscriptions, and monitored items. Enter runs a command or goes straight to what it found.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Search-and-keyboard-shortcuts.md">Manual: Search and keyboard shortcuts</a>
-          </div>
-          <div class="well">
-            <div class="shot">
-              <picture class="shot-light">
-                <source type="image/webp" srcset="shared/shots/search-light-640.webp 640w, shared/shots/search-light-960.webp 960w, shared/shots/search-light-1280.webp 1280w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
-                <img src="shared/shots/search-light.png" width="640" height="361" alt="The Search box with “server” typed: matching commands, such as Servers, Add Server…, and Edit Server… with their shortcuts, and a connected demo server under Servers" loading="lazy" decoding="async">
-              </picture>
-              <picture class="shot-dark">
-                <source type="image/webp" srcset="shared/shots/search-dark-640.webp 640w, shared/shots/search-dark-960.webp 960w, shared/shots/search-dark-1280.webp 1280w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
-                <img src="shared/shots/search-dark.png" width="640" height="361" alt="The Search box with “server” typed: matching commands, such as Servers, Add Server…, and Edit Server… with their shortcuts, and a connected demo server under Servers" loading="lazy" decoding="async">
-              </picture>
+            <h3 id="browse-title">Browse the address space</h3>
+            <p>Select a node to inspect its attributes and follow references in either direction. Expand structures, arrays, and matrices inline, or copy a value as OPC UA JSON.</p>
+            <div class="panel-links">
+              <a class="more" href="/manual/inspect-a-node/">Inspect a node</a>
+              <a class="more" href="/manual/browse-the-address-space/">Browse the address space</a>
             </div>
           </div>
-        </article>
-
-        <article class="panel" aria-labelledby="themes-title">
-          <header class="panel-header">
-            <span class="panel-title">Settings › Appearance</span>
-            <span class="keys"><span aria-hidden="true">Ctrl+, · ⌘,</span><span class="sr">Shortcut: Control comma, or Command comma on macOS</span></span>
-          </header>
-          <div class="panel-text">
-            <h3 id="themes-title">Light and Dark</h3>
-            <p>Nova has a Light theme and a Dark theme. Choose one in Settings › Appearance, and Nova uses it from its next start.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Settings.md">Manual: Settings</a>
-          </div>
           <div class="well">
-            <div class="shot">
+            <div class="shot edge">
               <picture>
-                <source type="image/webp" srcset="shared/shots/themes-640.webp 640w, shared/shots/themes-960.webp 960w, shared/shots/themes-1280.webp 1280w, shared/shots/themes-1920.webp 1920w, shared/shots/themes-2560.webp 2560w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
-                <img src="shared/shots/themes.png" width="1280" height="800" alt="Nova's main window split on a diagonal, Light at the top left and Dark at the bottom right, showing the Address Space and the attributes and references of a Double Variable" loading="lazy" decoding="async">
+                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/browse-inspector-dark-653.webp 653w, shared/shots/browse-inspector-dark-1306.webp 1306w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
+                <source media="(prefers-color-scheme: dark)" srcset="shared/shots/browse-inspector-dark.png">
+                <source type="image/webp" srcset="shared/shots/browse-inspector-light-653.webp 653w, shared/shots/browse-inspector-light-1306.webp 1306w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
+                <img src="shared/shots/browse-inspector-light.png" width="653" height="698" alt="The Address Space with a Double Variable selected, beside its attributes: NodeId, NodeClass, names, value, status code, timestamps, data type and access levels" loading="lazy" decoding="async">
               </picture>
             </div>
           </div>
@@ -162,19 +241,20 @@
             <span class="keys"><span aria-hidden="true">Ctrl+Shift+W · ⇧⌘W</span><span class="sr">Shortcut: Control Shift W, or Shift Command W on macOS</span></span>
           </header>
           <div class="panel-text">
-            <h3 id="write-title">Write complex structures</h3>
-            <p>Write Value opens the value a server holds as a tree you can edit at any depth: structures inside structures, arrays and matrices of structures, unions, optional fields, and abstract fields, where you pick the concrete type. Call Method takes a method’s inputs in the same editor.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Write-a-value.md">Manual: Write a value</a>
+            <h3 id="write-title">Edit structures and call methods</h3>
+            <p>Change individual fields in a nested structure, array, or matrix. Use the same editor to enter method arguments, then review the results and execution time.</p>
+            <div class="panel-links">
+              <a class="more" href="/manual/write-a-value/">Write a value</a>
+              <a class="more" href="/manual/call-a-method/">Call a method</a>
+            </div>
           </div>
           <div class="well">
             <div class="shot">
-              <picture class="shot-light">
-                <source type="image/webp" srcset="shared/shots/write-dialog-light-640.webp 640w, shared/shots/write-dialog-light-880.webp 880w, shared/shots/write-dialog-light-1760.webp 1760w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/write-dialog-dark-880.webp 880w, shared/shots/write-dialog-dark-1760.webp 1760w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+                <source media="(prefers-color-scheme: dark)" srcset="shared/shots/write-dialog-dark.png">
+                <source type="image/webp" srcset="shared/shots/write-dialog-light-880.webp 880w, shared/shots/write-dialog-light-1760.webp 1760w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
                 <img src="shared/shots/write-dialog-light.png" width="880" height="594" alt="The Write Value dialog on StructWithStructureMatrixFields: its Struct1 field, a 2 × 2 matrix of XVType structures, expanded to each element's X and Value fields, with one X changed to 12.5" loading="lazy" decoding="async">
-              </picture>
-              <picture class="shot-dark">
-                <source type="image/webp" srcset="shared/shots/write-dialog-dark-640.webp 640w, shared/shots/write-dialog-dark-880.webp 880w, shared/shots/write-dialog-dark-1760.webp 1760w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
-                <img src="shared/shots/write-dialog-dark.png" width="880" height="594" alt="The Write Value dialog on StructWithStructureMatrixFields: its Struct1 field, a 2 × 2 matrix of XVType structures, expanded to each element's X and Value fields, with one X changed to 12.5" loading="lazy" decoding="async">
               </picture>
             </div>
           </div>
@@ -187,42 +267,19 @@
           </header>
           <div class="panel-text">
             <h3 id="endpoints-title">Connect with RSA-DH and ECC</h3>
-            <p>Nova supports OPC UA’s new security policies: RSA-DH, and ECC on each of the six curves OPC UA defines, with AES-GCM or ChaCha20-Poly1305. Nova makes a certificate of its own for each curve, and Add Server shows which one a server will see.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Choose-a-secure-endpoint.md">Manual: Choose a secure endpoint</a>
+            <p>Compare the security policies, message modes, and user identities each endpoint offers. See which X.509 certificate Nova will present before you connect.</p>
+            <div class="panel-links">
+              <a class="more" href="/manual/choose-a-secure-endpoint/">Choose a secure endpoint</a>
+              <a class="more" href="/manual/the-certificates-window/">Certificates</a>
+            </div>
           </div>
           <div class="well">
             <div class="shot">
-              <picture class="shot-light">
-                <source type="image/webp" srcset="shared/shots/endpoints-dialog-light-640.webp 640w, shared/shots/endpoints-dialog-light-772.webp 772w, shared/shots/endpoints-dialog-light-960.webp 960w, shared/shots/endpoints-dialog-light-1544.webp 1544w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/endpoints-dialog-dark-772.webp 772w, shared/shots/endpoints-dialog-dark-1544.webp 1544w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+                <source media="(prefers-color-scheme: dark)" srcset="shared/shots/endpoints-dialog-dark.png">
+                <source type="image/webp" srcset="shared/shots/endpoints-dialog-light-772.webp 772w, shared/shots/endpoints-dialog-light-1544.webp 1544w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
                 <img src="shared/shots/endpoints-dialog-light.png" width="772" height="673" alt="The Add Server dialog listing a server's RSA_DH endpoints, then its ECC NIST P-256 and ECC NIST P-384 endpoints, with ECC_nistP256_AesGcm, SignAndEncrypt selected and the note: Nova shows this server its ECC NIST P-256 certificate." loading="lazy" decoding="async">
-              </picture>
-              <picture class="shot-dark">
-                <source type="image/webp" srcset="shared/shots/endpoints-dialog-dark-640.webp 640w, shared/shots/endpoints-dialog-dark-772.webp 772w, shared/shots/endpoints-dialog-dark-960.webp 960w, shared/shots/endpoints-dialog-dark-1544.webp 1544w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
-                <img src="shared/shots/endpoints-dialog-dark.png" width="772" height="673" alt="The Add Server dialog listing a server's RSA_DH endpoints, then its ECC NIST P-256 and ECC NIST P-384 endpoints, with ECC_nistP256_AesGcm, SignAndEncrypt selected and the note: Nova shows this server its ECC NIST P-256 certificate." loading="lazy" decoding="async">
-              </picture>
-            </div>
-          </div>
-        </article>
-
-        <article class="panel" aria-labelledby="browse-title">
-          <header class="panel-header">
-            <span class="panel-title">Attributes &amp; References</span>
-            <span class="keys"><span aria-hidden="true">Ctrl+1 · ⌘1</span><span class="sr">Shortcut: Control 1, or Command 1 on macOS</span></span>
-          </header>
-          <div class="panel-text">
-            <h3 id="browse-title">Inspect nodes</h3>
-            <p>Browse the address space and select a node to see all of its attributes and references, with its value, status code, and timestamps.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Inspect-a-node.md">Manual: Inspect a node</a>
-          </div>
-          <div class="well">
-            <div class="shot edge">
-              <picture class="shot-light">
-                <source type="image/webp" srcset="shared/shots/browse-inspector-light-653.webp 653w, shared/shots/browse-inspector-light-960.webp 960w, shared/shots/browse-inspector-light-1306.webp 1306w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
-                <img src="shared/shots/browse-inspector-light.png" width="653" height="698" alt="The Address Space with a Double Variable selected, beside its attributes: NodeId, NodeClass, names, value, status code, timestamps, data type and access levels" loading="lazy" decoding="async">
-              </picture>
-              <picture class="shot-dark">
-                <source type="image/webp" srcset="shared/shots/browse-inspector-dark-653.webp 653w, shared/shots/browse-inspector-dark-960.webp 960w, shared/shots/browse-inspector-dark-1306.webp 1306w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
-                <img src="shared/shots/browse-inspector-dark.png" width="653" height="698" alt="The Address Space with a Double Variable selected, beside its attributes: NodeId, NodeClass, names, value, status code, timestamps, data type and access levels" loading="lazy" decoding="async">
               </picture>
             </div>
           </div>
@@ -234,19 +291,20 @@
             <span class="keys"><span aria-hidden="true">Ctrl+, · ⌘,</span><span class="sr">Shortcut: Control comma, or Command comma on macOS</span></span>
           </header>
           <div class="panel-text">
-            <h3 id="agents-title">Connect a coding agent</h3>
-            <p>Enable Nova’s MCP server, and a coding agent on the same computer can add and connect servers, trust certificates, and set up subscriptions. Every change shows in Nova’s window as it happens.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Connect-a-coding-agent.md">Manual: Connect a coding agent</a>
+            <h3 id="agents-title">Connect a coding agent over MCP</h3>
+            <p>Use Claude Code, Codex, or Antigravity to organize servers and configure subscriptions. Nova’s local Model Context Protocol (MCP) server shows the changes in your workspace as they happen.</p>
+            <div class="panel-links">
+              <a class="more" href="/manual/connect-a-coding-agent/">Connect a coding agent</a>
+              <a class="more" href="/manual/what-an-agent-can-do/">What an agent can do</a>
+            </div>
           </div>
           <div class="well">
             <div class="shot">
-              <picture class="shot-light">
-                <source type="image/webp" srcset="shared/shots/agents-dialog-light-642.webp 642w, shared/shots/agents-dialog-light-960.webp 960w, shared/shots/agents-dialog-light-1284.webp 1284w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/agents-dialog-dark-642.webp 642w, shared/shots/agents-dialog-dark-1284.webp 1284w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
+                <source media="(prefers-color-scheme: dark)" srcset="shared/shots/agents-dialog-dark.png">
+                <source type="image/webp" srcset="shared/shots/agents-dialog-light-642.webp 642w, shared/shots/agents-dialog-light-1284.webp 1284w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
                 <img src="shared/shots/agents-dialog-light.png" width="642" height="593" alt="Settings on its MCP tab: Enable Nova's MCP server checked, port 7840, the status Listening at http://127.0.0.1:7840/mcp, and a command to copy for Claude Code, Codex and Antigravity" loading="lazy" decoding="async">
-              </picture>
-              <picture class="shot-dark">
-                <source type="image/webp" srcset="shared/shots/agents-dialog-dark-642.webp 642w, shared/shots/agents-dialog-dark-960.webp 960w, shared/shots/agents-dialog-dark-1284.webp 1284w" sizes="(min-width: 1360px) 560px, (min-width: 900px) 42vw, calc(100vw - 64px)">
-                <img src="shared/shots/agents-dialog-dark.png" width="642" height="593" alt="Settings on its MCP tab: Enable Nova's MCP server checked, port 7840, the status Listening at http://127.0.0.1:7840/mcp, and a command to copy for Claude Code, Codex and Antigravity" loading="lazy" decoding="async">
               </picture>
             </div>
           </div>
@@ -258,19 +316,59 @@
             <span class="keys">Server › Manage Servers…</span>
           </header>
           <div class="panel-text">
-            <h3 id="servers-title">Organize servers</h3>
-            <p>Keep servers in folders, with tags. Find any server by name, address, tag, manufacturer, or product, and connect, move, tag, or remove many at once.</p>
-            <a class="more" href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Organize-your-servers.md">Manual: Organize your servers</a>
+            <h3 id="servers-title">Manage multiple servers</h3>
+            <p>Organize servers with folders and tags. Filter by connection status, security policy, or manufacturer, then connect, disconnect, or move a whole selection.</p>
+            <a class="more" href="/manual/organize-your-servers/">Organize your servers</a>
           </div>
           <div class="well">
             <div class="shot">
-              <picture class="shot-light">
-                <source type="image/webp" srcset="shared/shots/servers-window-light-640.webp 640w, shared/shots/servers-window-light-960.webp 960w, shared/shots/servers-window-light-1120.webp 1120w, shared/shots/servers-window-light-1920.webp 1920w, shared/shots/servers-window-light-2240.webp 2240w" sizes="(min-width: 1360px) 840px, (min-width: 900px) 62vw, calc(100vw - 64px)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/servers-window-dark-1120.webp 1120w, shared/shots/servers-window-dark-2240.webp 2240w" sizes="(min-width: 1360px) 840px, (min-width: 900px) 62vw, calc(100vw - 64px)">
+                <source media="(prefers-color-scheme: dark)" srcset="shared/shots/servers-window-dark.png">
+                <source type="image/webp" srcset="shared/shots/servers-window-light-1120.webp 1120w, shared/shots/servers-window-light-2240.webp 2240w" sizes="(min-width: 1360px) 840px, (min-width: 900px) 62vw, calc(100vw - 64px)">
                 <img src="shared/shots/servers-window-light.png" width="1120" height="720" alt="The Manage Servers window: a search field and filters, four servers in the folders Plant Floor and Engineering Lab with their status, address, security and tags, and buttons for acting on a selection" loading="lazy" decoding="async">
               </picture>
-              <picture class="shot-dark">
-                <source type="image/webp" srcset="shared/shots/servers-window-dark-640.webp 640w, shared/shots/servers-window-dark-960.webp 960w, shared/shots/servers-window-dark-1120.webp 1120w, shared/shots/servers-window-dark-1920.webp 1920w, shared/shots/servers-window-dark-2240.webp 2240w" sizes="(min-width: 1360px) 840px, (min-width: 900px) 62vw, calc(100vw - 64px)">
-                <img src="shared/shots/servers-window-dark.png" width="1120" height="720" alt="The Manage Servers window: a search field and filters, four servers in the folders Plant Floor and Engineering Lab with their status, address, security and tags, and buttons for acting on a selection" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="search-title">
+          <header class="panel-header">
+            <span class="panel-title">Search…</span>
+            <span class="keys"><span aria-hidden="true">Ctrl+K · ⌘K</span><span class="sr">Shortcut: Control K, or Command K on macOS</span></span>
+          </header>
+          <div class="panel-text">
+            <h3 id="search-title">Find a command or server</h3>
+            <p>Press Ctrl+K or ⌘K to search commands, servers, subscriptions, and monitored items. Press Enter to run a command or jump to a match.</p>
+            <a class="more" href="/manual/search-and-keyboard-shortcuts/">Search and keyboard shortcuts</a>
+          </div>
+          <div class="well">
+            <div class="shot">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="shared/shots/search-dark-640.webp 640w, shared/shots/search-dark-1280.webp 1280w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+                <source media="(prefers-color-scheme: dark)" srcset="shared/shots/search-dark.png">
+                <source type="image/webp" srcset="shared/shots/search-light-640.webp 640w, shared/shots/search-light-1280.webp 1280w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+                <img src="shared/shots/search-light.png" width="640" height="361" alt="The Search box with “server” typed: matching commands, such as Servers, Add Server…, and Edit Server… with their shortcuts, and a connected demo server under Servers" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" aria-labelledby="themes-title">
+          <header class="panel-header">
+            <span class="panel-title">Settings › Appearance</span>
+            <span class="keys"><span aria-hidden="true">Ctrl+, · ⌘,</span><span class="sr">Shortcut: Control comma, or Command comma on macOS</span></span>
+          </header>
+          <div class="panel-text">
+            <h3 id="themes-title">Light and dark themes</h3>
+            <p>Choose a theme in Settings › Appearance. Nova applies it the next time you start the app. Try both themes on this page.</p>
+            <a class="more" href="/manual/settings/">Settings</a>
+          </div>
+          <div class="well">
+            <div class="shot">
+              <picture>
+                <source type="image/webp" srcset="shared/shots/themes-640.webp 640w, shared/shots/themes-960.webp 960w, shared/shots/themes-1280.webp 1280w, shared/shots/themes-1920.webp 1920w, shared/shots/themes-2560.webp 2560w" sizes="(min-width: 1360px) 600px, (min-width: 900px) 44vw, calc(100vw - 64px)">
+                <img src="shared/shots/themes.png" width="1280" height="800" alt="Nova's main window split on a diagonal, Light at the top left and Dark at the bottom right, showing the Address Space and the attributes and references of a Double Variable" loading="lazy" decoding="async">
               </picture>
             </div>
           </div>
@@ -278,8 +376,63 @@
       </div>
     </section>
 
+    <section class="overview" id="overview" aria-labelledby="overview-title">
+      <h2 class="group-label" id="overview-title">Technical overview</h2>
+
+      <div class="panel">
+        <header class="panel-header">
+          <span class="panel-title">OPC UA 1.05 support</span>
+          <a class="panel-link" href="/manual/opc-ua-in-nova/">OPC UA in Nova</a>
+        </header>
+
+        <dl class="spec-grid">
+          <div class="spec-item">
+            <dt>Server discovery</dt>
+            <dd>Nova calls <span class="mono">FindServers</span> and <span class="mono">GetEndpoints</span>. If a server advertises an unreachable host behind NAT or Docker, you can use the host you entered.</dd>
+          </div>
+
+          <div class="spec-item">
+            <dt>Security policies</dt>
+            <dd>Choose RSA, RSA-DH, or one of six ECC curves, including NIST P-256 and Curve25519. <a href="/manual/choose-a-secure-endpoint/#security-modes-and-policies">See all supported policies</a>.</dd>
+          </div>
+
+          <div class="spec-item">
+            <dt>Authentication</dt>
+            <dd>Connect anonymously, with a username and password, or with an X.509 user certificate from a PKCS#12 file. Manage trusted certificates, issuers, and revocation lists in Nova.</dd>
+          </div>
+
+          <div class="spec-item">
+            <dt>Data types</dt>
+            <dd>The value editor supports structures with optional and abstract fields, unions, option sets, enumerations, arrays, and matrices.</dd>
+          </div>
+
+          <div class="spec-item">
+            <dt>Subscriptions</dt>
+            <dd>Set sampling and publishing intervals, queue sizes, and absolute or percent deadbands. Compare the settings you requested with the values the server accepted.</dd>
+          </div>
+
+          <div class="spec-item">
+            <dt>Local workspace</dt>
+            <dd>Nova stores your servers, tags, and subscriptions on your computer. You can move your workspace to another machine and choose when to check for updates.</dd>
+          </div>
+        </dl>
+
+        <div class="panel-notes">
+          <p class="guide-links">
+            <span class="guide-label">Guides</span>
+            <a href="/manual/your-first-connection/">Your first connection</a>
+            <a href="/manual/add-a-server/">Add a server</a>
+            <a href="/manual/sign-in-to-a-server/">Sign in to a server</a>
+            <a href="/manual/connect-and-stay-connected/">Connect and stay connected</a>
+            <a href="/manual/where-nova-keeps-its-data/">Where Nova keeps its data</a>
+            <a href="/manual/troubleshooting/">Troubleshooting</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="download" id="download" aria-labelledby="download-title">
-      <h2 class="group-label" id="download-title">Download</h2>
+      <h2 class="group-label" id="download-title">Download Nova OPC UA Client</h2>
 
       <div class="panel">
         <table class="table">
@@ -288,6 +441,7 @@
               <th scope="col">Platform</th>
               <th scope="col">Architecture</th>
               <th scope="col">Package</th>
+              <th scope="col">Details</th>
               <th scope="col"><span class="sr">Download</span></th>
             </tr>
           </thead>
@@ -296,39 +450,92 @@
               <th scope="row">Linux</th>
               <td>x64</td>
               <td>AppImage</td>
+              <td>Portable · ~70 MB · FUSE optional · unsigned</td>
               <td><a class="button default" href="https://github.com/digitalpetri/nova-opc-ua-client/releases/latest/download/Nova-linux-x64.AppImage">Download<span class="sr"> for Linux (x64)</span></a></td>
             </tr>
             <tr>
               <th scope="row">macOS</th>
               <td>Apple silicon</td>
               <td>Installer <span class="mono">.pkg</span></td>
+              <td>Signed &amp; notarized · ~135 MB installed</td>
               <td><a class="button default" href="https://github.com/digitalpetri/nova-opc-ua-client/releases/latest/download/Nova-macos-arm64.pkg">Download<span class="sr"> for macOS (Apple silicon)</span></a></td>
             </tr>
             <tr>
               <th scope="row">Windows</th>
               <td>x64</td>
               <td>Installer <span class="mono">.exe</span></td>
+              <td>Signed · per-user, no admin · ~200 MB</td>
               <td><a class="button default" href="https://github.com/digitalpetri/nova-opc-ua-client/releases/latest/download/Nova-windows-x64-setup.exe">Download<span class="sr"> for Windows (x64)</span></a></td>
             </tr>
           </tbody>
         </table>
 
         <div class="download-notes">
-          <p><a href="https://github.com/digitalpetri/nova-opc-ua-client/releases">Releases</a> lists every version of Nova, with its notes.</p>
+          <p>Download Nova for free from <a href="https://github.com/digitalpetri/nova-opc-ua-client/releases">GitHub Releases</a>. Each package includes the Java runtime.</p>
           <p class="install">
-            <a href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Install-on-Linux.md">Install on Linux</a>
-            <a href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Install-on-macOS.md">Install on macOS</a>
-            <a href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Install-on-Windows.md">Install on Windows</a>
+            <a href="/manual/install-on-linux/">Install on Linux</a>
+            <a href="/manual/install-on-macos/">Install on macOS</a>
+            <a href="/manual/install-on-windows/">Install on Windows</a>
+            <a href="/manual/updates-and-the-update-check/">Updates and the update check</a>
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="group-label" id="faq-title">Common questions</h2>
+
+      <div class="panel">
+        <details class="faq-item">
+          <summary>Is Nova free?</summary>
+          <div class="faq-body">
+            <p>Yes. Nova is free to download and use. You don’t need an account.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do I need to install Java?</summary>
+          <div class="faq-body">
+            <p>No. Nova comes with its own Java runtime on all three platforms.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I run Nova on Linux without FUSE?</summary>
+          <div class="faq-body">
+            <p>Yes. Use <span class="mono">APPIMAGE_EXTRACT_AND_RUN=1</span> to run the AppImage without FUSE. See the <a href="/manual/install-on-linux/#without-fuse">Linux installation instructions</a>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I try Nova without my own OPC UA server?</summary>
+          <div class="faq-body">
+            <p>Yes. Select <strong>Try the Milo Demo Server</strong> when you first open Nova. Follow <a href="/manual/your-first-connection/">Your first connection</a> to connect and monitor a live value.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I establish certificate trust?</summary>
+          <div class="faq-body">
+            <p>When Nova shows an unfamiliar certificate, verify its thumbprint with the server administrator before you <a href="/manual/trust-a-servers-certificate/">trust the server’s certificate</a>. The server may also need to <a href="/manual/get-a-server-to-trust-nova/">trust Nova’s certificate</a>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What can a coding agent do in Nova?</summary>
+          <div class="faq-body">
+            <p>Nova’s optional MCP server listens on <span class="mono">127.0.0.1</span>. Agents can manage servers, change certificate trust, and configure subscriptions. They cannot browse nodes, read or write node values, or call methods. See <a href="/manual/what-an-agent-can-do/">what an agent can do</a>.</p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
 
   <footer class="status-bar">
-    <span class="status-item"><span class="dot good" aria-hidden="true"></span>Nova · Built on <a href="https://github.com/eclipse-milo/milo">Eclipse Milo</a></span>
+    <span class="status-item"><span class="dot good" aria-hidden="true"></span>Nova by <a href="https://www.digitalpetri.com/">digitalpetri</a> · Built on <a href="https://github.com/eclipse-milo/milo">Eclipse Milo</a></span>
     <nav class="status-links" aria-label="Links">
-      <a href="https://github.com/digitalpetri/nova-opc-ua-client/blob/main/docs/manual/Home.md">Manual</a>
+      <a href="/manual/">Manual</a>
+      <a href="https://github.com/digitalpetri/nova-opc-ua-client">GitHub</a>
       <a href="https://github.com/digitalpetri/nova-opc-ua-client/releases">Releases</a>
       <a href="https://github.com/digitalpetri/nova-opc-ua-client/discussions">Discussions</a>
       <a href="https://github.com/digitalpetri/nova-opc-ua-client/issues">Issues</a>
