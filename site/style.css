@@ -833,13 +833,13 @@ h3 {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 920px) {
   .bar-links .xl-only {
     display: none;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 850px) {
   .bar-links .wide-only,
   .theme legend {
     display: none;
@@ -853,7 +853,9 @@ h3 {
     min-height: 40px;
     padding: 6px 10px;
   }
+}
 
+@media (max-width: 720px) {
   .panel-header .keys {
     display: none;
   }
@@ -923,10 +925,6 @@ h3 {
 }
 
 @media (max-width: 420px) {
-  .brand span {
-    display: none;
-  }
-
   .bar {
     padding-inline: 8px;
   }
@@ -961,5 +959,29 @@ h3 {
 
   .faq-item summary::after {
     transition: none;
+  }
+}
+
+.actions .latest {
+  align-self: center;
+  padding: 6px 8px;
+}
+
+@media (max-width: 560px) {
+  .bar {
+    flex-wrap: wrap;
+  }
+
+  .bar-links {
+    order: 1;
+    width: 100%;
+  }
+
+  .theme {
+    margin-left: auto;
+  }
+
+  html {
+    scroll-padding-top: 110px;
   }
 }

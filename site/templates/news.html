@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <main id="main" class="news">
+    {% if article %}
+    <article>
+      <header class="manual-header">
+        <p class="news-meta"><a href="/whats-new/">What’s New</a> · <time datetime="{{ article.published.date() }}">{{ article.published.strftime("%B %-d, %Y") }}</time></p>
+        <h1>{{ article.title }}</h1>
+      </header>
+      <div class="manual-prose">
+        <p>{{ article.summary }}</p>
+        {% if article.screenshot %}
+        <figure class="shot">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/shared/shots/{{ article.screenshot }}-dark.png">
+            <img src="/shared/shots/{{ article.screenshot }}-light.png" alt="{{ article.alt }}">
+          </picture>
+        </figure>
+        {% endif %}
+        {{ article.body | safe }}
+      </div>
+      <p class="actions">
+        <a class="button default" href="/#download">Download Nova</a>
+        <a class="button" href="/manual/">User Manual</a>
+      </p>
+    </article>
+    {% else %}
+    <header class="manual-header">
+      <h1>What’s New in Nova</h1>
+      <p><a href="atom.xml">Atom feed</a> · <a href="https://github.com/digitalpetri/nova-opc-ua-client/releases">All release notes</a></p>
+    </header>
+    {% for item in articles %}
+    <article class="news-entry">
+      <time datetime="{{ item.published.date() }}">{{ item.published.strftime("%B %-d, %Y") }}</time>
+      <div>
+        <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+        <p>{{ item.summary }}</p>
+      </div>
+    </article>
+    {% endfor %}
+    {% endif %}
+  </main>
+{% endblock %}

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from datetime import UTC, datetime
 import json
 from pathlib import Path
 import re
@@ -22,6 +23,7 @@ import shutil
 import struct
 import sys
 import tempfile
+import tomllib
 from urllib.parse import unquote
 import xml.etree.ElementTree as ET
 
@@ -46,7 +48,6 @@ DEFAULT_OG_ALT = (
 )
 
 SERVED_SITE_FILES = (
-    "index.html",
     "style.css",
     "manual.css",
     "script.js",
@@ -570,9 +571,87 @@ def rewrite_link(
     return target_page.url
 
 
-def write_sitemap(output: Path, pages: list[ManualPage]) -> None:
+NEWS = "/whats-new/"
+
+
+@dataclass(frozen=True)
+class Article:
+    url: str
+    title: str
+    published: datetime
+    summary: str
+    body: str
+    screenshot: str | None
+    alt: str
+
+
+def read_articles(site: Path, md: MarkdownIt) -> list[Article]:
+    articles = []
+    for file in sorted((site / "whats-new").glob("*.md")):
+        if not re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)*", file.stem):
+            raise BuildError(f"{file}: use a version or a lowercase slug")
+        source = file.read_text(encoding="utf-8")
+        metadata, _, body = source.removeprefix("+++\n").partition("\n+++\n")
+        try:
+            data = tomllib.loads(metadata)
+            title, summary, published = data["title"], data["summary"], data["published"]
+        except (KeyError, tomllib.TOMLDecodeError) as exc:
+            raise BuildError(f"{file}: invalid article metadata: {exc}") from exc
+        if not all(isinstance(value, str) and value.strip() for value in (title, summary, body)):
+            raise BuildError(f"{file}: expected a title, summary and article body")
+        if not isinstance(published, datetime) or not published.tzinfo:
+            raise BuildError(f"{file}: published must be a timestamp with a time zone")
+        screenshot = data.get("screenshot")
+        alt = data.get("alt", "")
+        if screenshot is not None and (
+            not isinstance(screenshot, str) or not re.fullmatch(r"[a-z0-9-]+", screenshot)
+            or not isinstance(alt, str) or not alt.strip()
+        ):
+            raise BuildError(f"{file}: screenshots need a shot name and alternative text")
+        articles.append(Article(
+            NEWS + file.stem + "/", title, published.astimezone(UTC),
+            summary, md.render(body), screenshot, alt,
+        ))
+    if not articles:
+        raise BuildError("What’s New needs at least one article")
+    return sorted(articles, key=lambda item: item.published, reverse=True)
+
+
+def write_news(output: Path, env: Environment, articles: list[Article], image: OgImage) -> None:
+    template = env.get_template("news.html")
+    for article in [None, *articles]:
+        url = article.url if article else NEWS
+        page = dict(
+            html_title=f"{article.title} — What’s New in Nova" if article else "What’s New in Nova",
+            description=article.summary if article else "Feature announcements and release highlights for Nova, the desktop OPC UA client.",
+            canonical_url=ORIGIN + url, og_image=image, json_ld=None, is_home=article is None,
+        )
+        target = output / url.lstrip("/")
+        target.mkdir(parents=True, exist_ok=True)
+        html = template.render(section="news", page=page, article=article, articles=articles)
+        (target / "index.html").write_text(html, encoding="utf-8")
+
+    feed = ET.Element("feed", xmlns="http://www.w3.org/2005/Atom")
+    ET.SubElement(feed, "id").text = ORIGIN + NEWS
+    ET.SubElement(feed, "title").text = "What’s New in Nova"
+    ET.SubElement(feed, "updated").text = articles[0].published.isoformat()
+    ET.SubElement(ET.SubElement(feed, "author"), "name").text = "digitalpetri"
+    ET.SubElement(feed, "link", href=ORIGIN + NEWS)
+    ET.SubElement(feed, "link", rel="self", href=ORIGIN + NEWS + "atom.xml")
+    for article in articles:
+        entry = ET.SubElement(feed, "entry")
+        ET.SubElement(entry, "id").text = ORIGIN + article.url
+        ET.SubElement(entry, "link", href=ORIGIN + article.url)
+        ET.SubElement(entry, "title").text = article.title
+        ET.SubElement(entry, "updated").text = article.published.isoformat()
+        ET.SubElement(entry, "summary").text = article.summary
+    ET.indent(feed)
+    ET.ElementTree(feed).write(output / "whats-new/atom.xml", encoding="utf-8", xml_declaration=True)
+
+
+def write_sitemap(output: Path, pages: list[ManualPage], articles: list[Article]) -> None:
     urlset = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in ["/", *(page.url for page in pages)]:
+    for url in ["/", NEWS, *(entry.url for entry in articles), *(page.url for page in pages)]:
         entry = ET.SubElement(urlset, "url")
         ET.SubElement(entry, "loc").text = ORIGIN + url
     ET.indent(urlset, space="  ")
@@ -637,15 +716,20 @@ def build_site(repo_root: Path, output_dir: Path) -> list[ManualPage]:
 
     copy_static_assets(site_dir, manual_dir, output_dir)
 
+    articles = read_articles(site_dir, md)
+    write_news(output_dir, jinja_env, articles, fallback_og)
+    home = jinja_env.from_string((site_dir / "index.html").read_text(encoding="utf-8"))
+    (output_dir / "index.html").write_text(home.render(latest=articles[0]), encoding="utf-8")
+
     for page in pages:
         rendered = template.render(
-            page=page, sidebar_home_label=SIDEBAR_HOME_LABEL, sidebar_groups=groups
+            section="manual", page=page, sidebar_home_label=SIDEBAR_HOME_LABEL, sidebar_groups=groups
         )
         target_dir = output_dir / "manual" if page.is_home else output_dir / "manual" / page.slug
         target_dir.mkdir(parents=True, exist_ok=True)
         (target_dir / "index.html").write_text(rendered, encoding="utf-8")
 
-    write_sitemap(output_dir, pages)
+    write_sitemap(output_dir, pages, articles)
     return pages
 
 
@@ -673,7 +757,7 @@ def main() -> None:
         if default and output.exists():
             shutil.rmtree(output)
         staging.replace(output)
-    print(f"Built the homepage and {len(pages)} manual pages in {output}.")
+    print(f"Built the homepage, What’s New and {len(pages)} manual pages in {output}.")
 
 
 if __name__ == "__main__":

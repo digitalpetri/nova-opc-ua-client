@@ -89,3 +89,22 @@ class `edge`, and the page draws one in the frame's color.
 | JetBrains Mono | FlatLaf's JetBrains Mono package, as Nova uses it | SIL Open Font License 1.1 |
 
 Each is subset to Latin and saved as WOFF2. The page loads nothing from another host.
+
+## What’s New
+
+Add one Markdown file under `site/whats-new/` for each feature announcement. Use the
+version as its filename, such as `1.0.0.md`. The filename determines the permanent
+URL and Atom ID. Copy the TOML header between the `+++` lines in
+[the 1.0.0 entry](whats-new/1.0.0.md). Set the title, publication timestamp with
+time zone and a one-sentence summary. The template supplies the H1 and first
+paragraph. Start the body with the next paragraph and use H2 for sections.
+
+For a screenshot, supply a name and alt text. The template pairs the corresponding
+`site/shared/shots/<name>-light.png` and `-dark.png`. Omit both fields for a text-only
+article. Use site paths such as `/manual/your-first-connection/` for links.
+Include a link to the full GitHub release notes for that version.
+
+Every file in that directory ending in `.md` goes live on deployment, even if its date
+is in the future. Keep drafts local. The build sorts by publication time, links the
+latest article from the homepage, and generates the archive, Atom feed and sitemap.
+Check both themes, the homepage link and the feed before publishing.

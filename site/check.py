@@ -54,6 +54,19 @@ def check(root):
     if "/" not in pages or sorted(locations) != sorted(ORIGIN + url for url in pages):
         yield "The sitemap must list each published page exactly once."
 
+    feed = ElementTree.parse(root / "whats-new/atom.xml")
+    entries = feed.findall("{http://www.w3.org/2005/Atom}entry")
+    articles = [ORIGIN + url for url in pages if url.startswith("/whats-new/") and url != "/whats-new/"]
+    targets = []
+    for entry in entries:
+        link = entry.find("{*}link")
+        target = link.get("href") if link is not None else ""
+        if not target or entry.findtext("{*}id") != target:
+            yield "Each Atom entry needs its article URL as both its ID and link."
+        targets.append(target)
+    if not articles or sorted(articles) != sorted(targets):
+        yield "The Atom feed must list each What’s New article exactly once."
+
     for url, page in pages.items():
         if page.canonicals != [ORIGIN + url]:
             yield f"{url} needs one canonical URL pointing to itself."

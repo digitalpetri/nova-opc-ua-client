@@ -641,3 +641,50 @@ body.manual-page {
     transition: none;
   }
 }
+
+/* Feature announcements share the manual’s type and theme. */
+.news {
+  flex: 1;
+  width: min(100%, 820px);
+  padding-block: clamp(32px, 6vw, 80px);
+}
+
+.news-meta,
+.news-entry time {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.news-entry {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 8px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.news-entry time {
+  padding-top: 4px;
+}
+
+.news-entry h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.news-entry p,
+.news .manual-header h1 + p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .news-entry {
+    grid-template-columns: 1fr;
+  }
+}
+
+.news .shot {
+  margin: 24px 0;
+}
